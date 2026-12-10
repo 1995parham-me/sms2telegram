@@ -77,7 +77,7 @@ func (c *Client) Send(ctx context.Context, to, text string) error {
 // state calls an action endpoint and returns its "state" field, which the
 // firmware answers as a number or a string depending on the endpoint.
 func (c *Client) state(ctx context.Context, endpoint string, query url.Values) (string, error) {
-	u := c.base.JoinPath(endpoint)
+	u := c.base.JoinPath(endpoint) //nolint:gosec // G125: every caller passes a fixed endpoint name.
 	// The firmware decodes %XX but not the form encoding's "+" for a space, so
 	// a message sent with Encode as-is arrives as "on+my+way". A literal "+"
 	// is already %2B by now, so this cannot touch one.
