@@ -10,15 +10,15 @@ require (
 	github.com/knadh/koanf/providers/structs v1.0.1
 	github.com/knadh/koanf/v2 v2.4.1
 	github.com/modelcontextprotocol/go-sdk v1.9.1
-	github.com/urfave/cli/v3 v3.15.2
-	golang.org/x/crypto v0.61.0
+	github.com/urfave/cli/v3 v3.16.2
+	golang.org/x/crypto v0.62.0
 	golang.org/x/term v0.49.0
 )
 
 require (
 	github.com/fatih/structs v1.1.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
-	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
+	github.com/go-viper/mapstructure/v2 v2.6.0 // indirect
 	github.com/google/jsonschema-go v0.4.4 // indirect
 	github.com/knadh/koanf/maps v0.1.3 // indirect
 	github.com/mitchellh/copystructure v1.2.0 // indirect
