@@ -10,7 +10,7 @@ require (
 	github.com/knadh/koanf/providers/structs v1.0.1
 	github.com/knadh/koanf/v2 v2.4.1
 	github.com/modelcontextprotocol/go-sdk v1.9.1
-	github.com/urfave/cli/v3 v3.16.2
+	github.com/urfave/cli/v3 v3.17.1
 	golang.org/x/crypto v0.62.0
 	golang.org/x/term v0.49.0
 )
