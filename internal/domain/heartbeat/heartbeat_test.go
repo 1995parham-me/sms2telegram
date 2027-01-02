@@ -35,7 +35,7 @@ func begin() time.Time { return time.Date(2026, 11, 1, 8, 0, 0, 0, time.UTC) }
 func open(t *testing.T, out *outbox, path string) *heartbeat.Heartbeat {
 	t.Helper()
 
-	h, err := heartbeat.New(out, "+989390909540", interval, wait, time.Minute, path)
+	h, err := heartbeat.New(out, "+989391234567", interval, wait, time.Minute, path)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,7 +67,7 @@ func TestRoundTrip(t *testing.T) {
 		t.Fatal("not missing after the wait")
 	}
 
-	msg := sms.SMS{Sender: "+989390909540", Name: "", Date: "d", Content: out.texts[0], Position: 0}
+	msg := sms.SMS{Sender: "+989391234567", Name: "", Date: "d", Content: out.texts[0], Position: 0}
 	if !h.Consume(msg, start.Add(wait+time.Minute)) {
 		t.Fatal("the heartbeat text was not consumed")
 	}
@@ -158,7 +158,7 @@ func TestALateHeartbeatDoesNotCoverTheCurrentOne(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	late := sms.SMS{Sender: "+989390909540", Name: "", Date: "d", Content: out.texts[0], Position: 0}
+	late := sms.SMS{Sender: "+989391234567", Name: "", Date: "d", Content: out.texts[0], Position: 0}
 	if !h.Consume(late, next.Add(time.Minute)) {
 		t.Fatal("a late heartbeat must still be consumed, not forwarded")
 	}
@@ -167,7 +167,7 @@ func TestALateHeartbeatDoesNotCoverTheCurrentOne(t *testing.T) {
 		t.Fatal("the late heartbeat hid the current one, which never came back")
 	}
 
-	current := sms.SMS{Sender: "+989390909540", Name: "", Date: "d", Content: out.texts[1], Position: 0}
+	current := sms.SMS{Sender: "+989391234567", Name: "", Date: "d", Content: out.texts[1], Position: 0}
 	if !h.Consume(current, next.Add(wait+time.Minute)) || h.Status(next.Add(wait+time.Minute)).Missing {
 		t.Fatal("the current heartbeat came back and is still missing")
 	}

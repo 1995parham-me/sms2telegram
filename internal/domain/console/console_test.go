@@ -162,7 +162,7 @@ func TestDailyLimitSparesAlerts(t *testing.T) {
 		t.Fatalf("third send = %v, want the limit", err)
 	}
 
-	if _, err := c.Send(t.Context(), "+989124493153", "FIRING", console.SourceAlert); err != nil {
+	if _, err := c.Send(t.Context(), "+989121234567", "FIRING", console.SourceAlert); err != nil {
 		t.Fatalf("an alert was refused by the limit: %v", err)
 	}
 
